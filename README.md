@@ -372,18 +372,32 @@ curl https://my-ai-radar.vercel.app/health
 - `https://my-ai-radar.vercel.app/history?limit=20`
 - `https://my-ai-radar.vercel.app/run`
 
+6. 如果 Vercel 上 `/history` 或 `/run` 能进入函数但连 MongoDB 时报 TLS / `ReplicaSetNoPrimary` / `SSL alert number 80`，优先检查 Atlas 的 `Network Access`
+
+- 本地 IP 白名单只对你自己的电脑有效，不对 Vercel 生效
+- 至少需要放开 `0.0.0.0/0` 才能让 Vercel 联调
+- 如果你的环境可能走 IPv6，建议同时补一条 `::/0`
+- 这一步没有做好时，线上接口会表现成“部署成功，但一连 MongoDB 就失败”
+
 ### 逐步部署清单
 
 1. 在 MongoDB Atlas 创建 `M0` 免费集群
 2. 新建数据库用户，拿到 `MONGODB_URI`
 3. 在 Atlas Network Access 里先临时放开 `0.0.0.0/0` 做联调，稳定后再收紧
-4. 在 Vercel 导入当前仓库
-5. 在 Vercel 项目环境变量里填入所有运行配置，尤其是 `MONGODB_URI` 和 `RADAR_API_KEY`
-6. 部署完成后先访问 `/health`
-7. 再调用一次 `POST /run`，建议先传 `{"notify":false}` 验证链路
-8. 在 GitHub 仓库的 Actions Secrets 中填入同一套 MongoDB 配置
-9. 手动执行一次 GitHub Actions，确认它也能访问同一个 MongoDB
-10. 最后再开启日常定时，正式投入使用
+4. 如果你在 Vercel 上遇到 MongoDB TLS 握手失败，也把 `::/0` 一并加上
+5. 在 Vercel 导入当前仓库
+6. 在 Vercel 项目环境变量里填入所有运行配置，尤其是 `MONGODB_URI` 和 `RADAR_API_KEY`
+7. 部署完成后先访问 `/health`
+8. 再调用一次 `POST /run`，建议先传 `{"notify":false}` 验证链路
+9. 在 GitHub 仓库的 Actions Secrets 中填入同一套 MongoDB 配置
+10. 手动执行一次 GitHub Actions，确认它也能访问同一个 MongoDB
+11. 最后再开启日常定时，正式投入使用
+
+这次实际联调经验：
+
+- Atlas 里如果只放行你本机当前 IP，Vercel 仍然无法连接 MongoDB
+- 典型报错是 `MongoServerSelectionError`、`ReplicaSetNoPrimary`、`SSL alert number 80`
+- 这种情况下优先检查 Atlas `IP Access List`，不要先怀疑业务代码
 
 说明：Vercel 适合暴露 API，但不建议把“每日正式定时任务”完全迁到 Vercel Cron。这个项目依赖外部抓取和 LLM，请求偶尔会慢，GitHub Actions 作为定时执行端更稳。
 
