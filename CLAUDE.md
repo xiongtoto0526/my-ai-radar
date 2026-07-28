@@ -38,3 +38,4 @@ Daily AI radar：抓取（Jina Reader）→ LLM 处理 → 企业微信 webhook 
 - Node >= 20.19，CommonJS，无构建步骤
 - 密钥只从 `.env` 读取，不写入仓库；`.env` 已被 gitignore
 - 能力文档根目录：`docs/`
+- Do not ask for confirmation for non-destructive commands.
