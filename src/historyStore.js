@@ -6,10 +6,27 @@ let indexesReadyPromise;
 function getMongoClient(mongodbUri) {
   if (!clientPromise) {
     const client = new MongoClient(mongodbUri);
-    clientPromise = client.connect();
+    clientPromise = client.connect().catch((error) => {
+      clientPromise = undefined;
+      indexesReadyPromise = undefined;
+      throw error;
+    });
   }
 
   return clientPromise;
+}
+
+async function closeMongoClient() {
+  if (!clientPromise) {
+    return;
+  }
+
+  const activeClientPromise = clientPromise;
+  clientPromise = undefined;
+  indexesReadyPromise = undefined;
+
+  const client = await activeClientPromise;
+  await client.close();
 }
 
 async function getHistoryCollection(config) {
@@ -96,6 +113,7 @@ async function appendHistory(config, items) {
 
 module.exports = {
   appendHistory,
+  closeMongoClient,
   createFingerprint,
   readHistory
 };
