@@ -240,6 +240,99 @@ curl "https://my-ai-radar.vercel.app/history?limit=20" \
 - 仍然使用 `npm run radar` 直接执行，不依赖 API 服务
 - 直接连接 MongoDB 读写去重历史，不再提交本地状态文件
 
+## 长期维护手册
+
+### 管理入口
+
+- GitHub Actions：<https://github.com/xiongtoto0526/my-ai-radar/actions>
+- MongoDB Atlas：<https://cloud.mongodb.com/>
+- Vercel：<https://vercel.com/dashboard>
+- 线上服务：<https://my-ai-radar.vercel.app/>
+
+不要把 `MONGODB_URI`、API key、企业微信 webhook 或其他 secret 写入 README、Issue、日志或提交历史。README 中的命令统一使用占位符。
+
+### 运行依赖
+
+每日任务的完整依赖链如下：
+
+```text
+GitHub Actions schedule / workflow_dispatch
+  -> Node.js 22 + npm ci
+  -> Jina Reader 抓取目标页面
+  -> OpenAI-compatible LLM 提取和总结
+  -> MongoDB Atlas 读取及写入去重历史
+  -> 企业微信 webhook 发送消息
+```
+
+关键约束：
+
+- workflow 文件是 `.github/workflows/daily_radar.yml`，cron 为每天 `UTC 01:00`。
+- 项目使用 `mongodb@7`，要求 Node.js `>=20.19.0`；Actions 当前固定使用 Node.js 22。
+- `npm run radar` 是一次性进程，运行结束时必须关闭 MongoDB client，否则 Node.js 会因连接池仍然存活而一直不退出，最终撞上 Actions 的 15 分钟超时。
+- `npm run serve` 是长期运行的 API Server，会复用 MongoDB 连接池，不应在每个 HTTP 请求结束后关闭 client。
+- GitHub Actions、Vercel 和本地环境必须指向同一个 Atlas 数据库，才能共享去重历史。
+
+### 两种自动暂停
+
+这个项目长时间无人维护时，可能连续触发两种自动暂停：
+
+1. GitHub 会自动禁用长期无仓库活动的公开仓库 scheduled workflow。Actions 页面会显示 `Disabled`，API 状态为 `disabled_inactivity`。
+2. Atlas Free（原 M0）集群连续 30 天没有连接后会自动暂停。暂停后 `mongodb+srv://` 地址可能报 `querySrv ENOTFOUND`。
+
+因此可能出现下面的连锁：
+
+```text
+GitHub schedule 被禁用
+  -> 每日任务不再连接 MongoDB
+  -> Atlas Free 集群因长期无连接自动暂停
+```
+
+恢复顺序必须是：
+
+1. 登录 <https://cloud.mongodb.com/>，进入对应 Project 的 `Database -> Clusters`。
+2. 如果集群显示 `Paused`，点击 `Resume`，等待状态恢复正常。
+3. 如果集群地址或数据库用户发生变化，从 `Connect -> Drivers -> Node.js` 重新复制连接串。
+4. 必要时更新 GitHub Secret：
+
+```bash
+gh secret set MONGODB_URI -R xiongtoto0526/my-ai-radar
+```
+
+5. 重新启用并手动触发 workflow：
+
+```bash
+gh workflow enable daily_radar.yml -R xiongtoto0526/my-ai-radar
+gh workflow run daily_radar.yml -R xiongtoto0526/my-ai-radar --ref main
+```
+
+6. 查看最近运行并跟踪日志：
+
+```bash
+gh run list -R xiongtoto0526/my-ai-radar --workflow daily_radar.yml --limit 5
+gh run watch <run-id> -R xiongtoto0526/my-ai-radar --exit-status
+gh run view <run-id> -R xiongtoto0526/my-ai-radar --log-failed
+```
+
+### 长时间未维护后的检查清单
+
+1. 打开 Atlas，确认集群是 `Available`，不是 `Paused`。
+2. 打开 Actions，确认 `Daily AI Radar` 是启用状态。
+3. 检查仓库 Secrets 名称是否齐全，但不要输出 secret 的值：
+
+```bash
+gh secret list -R xiongtoto0526/my-ai-radar
+```
+
+4. 手动运行一次 workflow，确认任务不是只完成推送后继续挂到 15 分钟。
+5. 确认 Actions 日志中 MongoDB、LLM、目标站点和企业微信都没有认证、DNS或超时错误。
+6. 检查线上健康接口：
+
+```bash
+curl https://my-ai-radar.vercel.app/health
+```
+
+7. 如果 Atlas 经常因闲置暂停，先确认每日 Action 是否真的成功连接；正常的每日数据库连接会避免 Free 集群进入“连续 30 天无连接”的状态。
+
 ## 推荐部署
 
 最终推荐架构：
@@ -330,12 +423,16 @@ RADAR_TARGET_URLS=https://github.blog/changelog/label/copilot,https://cursor.com
 
 推荐你用 MongoDB Atlas 的 `M0` 免费层。
 
+管理地址：<https://cloud.mongodb.com/>
+
 原因：
 
 - 官方托管，最省心
 - 直接给你标准 MongoDB 连接串，当前代码不用额外适配
 - 免费层对你这种轻量级去重存储已经够用
 - 很适合 GitHub Actions 和小型 Node API 共同访问
+
+注意：Atlas Free（原 M0）集群连续 30 天没有任何连接会自动暂停。恢复时进入 `Database -> Clusters` 点击 `Resume`；如果出现 `querySrv ENOTFOUND`，优先检查集群是否处于暂停状态。
 
 如果你后面遇到 Atlas 地域或网络限制，再考虑第二选择：在 Oracle Cloud Always Free 的虚拟机上自建 MongoDB。那样更灵活，但维护成本明显更高。
 
