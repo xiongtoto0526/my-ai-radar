@@ -267,6 +267,7 @@ GitHub Actions schedule / workflow_dispatch
 关键约束：
 
 - workflow 文件是 `.github/workflows/daily_radar.yml`，cron 为每天 `UTC 01:00`。
+- workflow 使用 `actions/checkout@v7` 和 `actions/setup-node@v7`；这是 Action 自身的运行时依赖，应结合运行日志中的弃用警告定期升级。
 - 项目使用 `mongodb@7`，要求 Node.js `>=20.19.0`；Actions 当前固定使用 Node.js 22。
 - `npm run radar` 是一次性进程，运行结束时必须关闭 MongoDB client，否则 Node.js 会因连接池仍然存活而一直不退出，最终撞上 Actions 的 15 分钟超时。
 - `npm run serve` 是长期运行的 API Server，会复用 MongoDB 连接池，不应在每个 HTTP 请求结束后关闭 client。
