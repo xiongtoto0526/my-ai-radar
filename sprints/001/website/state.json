@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "feature": "001/website",
+  "profile": "full",
+  "planMode": "plan",
+  "active": false,
+  "phase": "closed",
+  "status": "completed",
+  "artifacts": {
+    "originalRequirement": {
+      "path": "sprints/001/website/requirement.md"
+    },
+    "spec": {
+      "path": "sprints/001/website/feat.md",
+      "sha256": "1aaaa8637cc817bc051eb8aa2816ca196c57c6b924bcde1b7bc0b6ff790a671a"
+    },
+    "plan": {
+      "path": "sprints/001/website/plan.md",
+      "sha256": "1babbea94adeff8aae702c04bbe94dc4917f946512cbfd5d822cfe5eea8a928c"
+    },
+    "tasks": {
+      "glob": "sprints/001/website/task-*.md",
+      "files": [
+        {
+          "path": "sprints/001/website/task-01-summary-highlight-sourcename.md",
+          "sha256": "f08b1e27e795ec17f310c36b24a103089812386ab5ea0b75d7fecd12098359d0"
+        },
+        {
+          "path": "sprints/001/website/task-02-api-public-history.md",
+          "sha256": "ea46dde742e048f66891d2bd05328f338ea14f734bfee17b0da01f8cd618569d"
+        },
+        {
+          "path": "sprints/001/website/task-03-task.md",
+          "sha256": "c1724a9e45cbce582217e768e89d76310a420ef6e81d82b45aeefd738b926ffc"
+        },
+        {
+          "path": "sprints/001/website/task-04-task.md",
+          "sha256": "d914eace82684597d9eb95ac46b4dc59066d95648ae3c489705596f924669c37"
+        }
+      ],
+      "sha256": "e3677b408b455b4c80d0177b50a560fb3012fb1abdca1cd79daa3c9b1822f770"
+    },
+    "clarify": {
+      "path": "sprints/001/website/to-be-confirm.md"
+    },
+    "featureVerification": {
+      "path": "sprints/001/website/test-plan.md"
+    },
+    "todo": {
+      "path": "sprints/001/website/to-do.md"
+    },
+    "recoverySnapshot": null
+  },
+  "approvals": {
+    "clarify": {
+      "approved": true,
+      "artifacts": [
+        {
+          "path": "sprints/001/website/feat.md",
+          "sha256": "1aaaa8637cc817bc051eb8aa2816ca196c57c6b924bcde1b7bc0b6ff790a671a"
+        }
+      ],
+      "approvedAt": "2026-07-28T04:07:47.431Z"
+    },
+    "planReview": {
+      "approved": true,
+      "artifacts": [
+        {
+          "path": "sprints/001/website/plan.md",
+          "sha256": "1babbea94adeff8aae702c04bbe94dc4917f946512cbfd5d822cfe5eea8a928c"
+        }
+      ],
+      "approvedAt": "2026-07-28T04:06:02.176Z"
+    }
+  },
+  "approvedScope": [
+    "src/historyStore.js",
+    "src/processor.js",
+    "src/config.js",
+    "src/httpHandlers.js",
+    "src/server.js",
+    "api/public/history.js",
+    "public/index.html",
+    "public/styles.css",
+    "public/app.js",
+    "vercel.json",
+    "package.json",
+    "docs/feat.md",
+    ".claude/settings.json",
+    "CLAUDE.md",
+    "README.md",
+    "todo.md"
+  ],
+  "currentTask": null,
+  "blockedBy": [],
+  "lastValidation": {
+    "command": "spec-verify",
+    "passed": true,
+    "executedAt": "2026-07-28T04:11:35.339Z",
+    "evidencePath": "sprints/001/website/validation/verify-1785211895343.json"
+  },
+  "validationEvidence": [
+    "sprints/001/website/validation/analyze-50ab619e9df486e43d7cfa127c7f75a9a3f4ac721760603313a18c5580b60a14.json",
+    "sprints/001/website/validation/T-001-validation.json",
+    "sprints/001/website/validation/T-002-validation.json",
+    "sprints/001/website/validation/T-003-validation.json",
+    "sprints/001/website/validation/T-004-validation.json",
+    "sprints/001/website/validation/verify-1785211352962.json",
+    "sprints/001/website/validation/verify-1785211668865.json",
+    "sprints/001/website/validation/archive-record.json",
+    "sprints/001/website/validation/audit.json",
+    "sprints/001/website/validation/verify-1785211895343.json"
+  ],
+  "nextAction": "feature_closed",
+  "requiresApprovalBefore": [
+    "push",
+    "publish",
+    "deploy"
+  ],
+  "updatedAt": "2026-07-28T05:09:14.280Z"
+}

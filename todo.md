@@ -22,7 +22,7 @@
 1. 打开 MongoDB Atlas 官网并登录
    - 地址：`https://www.mongodb.com/cloud/atlas/register`
 6. `RADAR_API_KEY` 使用你本地 `.env` 当前这一个值，保持本地和线上一致
-   - `29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f`
+   - `29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62ff`
 7. 保存环境变量后触发一次 Deploy
 8. 部署完成后，先打开：
 
@@ -42,7 +42,7 @@
 
 可直接参考的请求头：
 
-- `x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f`
+- `x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62ff`
 
 可直接参考的 `POST /run` 请求体：
 
@@ -149,7 +149,7 @@ mongodb+srv://radar_user:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true
    - `RADAR_TARGET_URLS`
    - `RADAR_API_KEY`
 6. `RADAR_API_KEY` 填你当前本地 `.env` 里的这个值，保持本地和线上一致：
-   - `29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f`
+   - `29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62ff`
 7. 保存环境变量后，触发一次 Deploy
 8. 部署完成后，先验证：
    - `GET /health`
@@ -160,7 +160,7 @@ mongodb+srv://radar_user:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true
 11. 第一次调用 `POST /run` 建议传：
    - `{"notify": false}`
 12. 请求头使用：
-   - `x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f`
+   - `x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62ff`
 13. 如果 `/health`、`/history`、`/run` 都正常，说明 Vercel 部署完成
 
 ### 5. 配置 GitHub Actions Secrets

@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "tasks": 4
+  },
+  "digest": "50ab619e9df486e43d7cfa127c7f75a9a3f4ac721760603313a18c5580b60a14",
+  "feature": "001/website",
+  "specRequirements": [
+    "R-001",
+    "R-002",
+    "R-003",
+    "R-004",
+    "R-005",
+    "R-006",
+    "R-007",
+    "R-008",
+    "R-009",
+    "R-010"
+  ],
+  "planRequirements": [
+    "R-001",
+    "R-002",
+    "R-003",
+    "R-004",
+    "R-005",
+    "R-006",
+    "R-007",
+    "R-008",
+    "R-009",
+    "R-010"
+  ],
+  "tasks": [
+    {
+      "id": "T-001",
+      "path": "sprints/001/website/task-01-summary-highlight-sourcename.md",
+      "trace": [
+        "R-001",
+        "R-002"
+      ]
+    },
+    {
+      "id": "T-002",
+      "path": "sprints/001/website/task-02-api-public-history.md",
+      "trace": [
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-010"
+      ]
+    },
+    {
+      "id": "T-003",
+      "path": "sprints/001/website/task-03-task.md",
+      "trace": [
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009"
+      ]
+    },
+    {
+      "id": "T-004",
+      "path": "sprints/001/website/task-04-task.md",
+      "trace": [
+        "R-003",
+        "R-010"
+      ]
+    }
+  ],
+  "findings": [],
+  "nextAction": "request_analyze_gate"
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>AI Radar · 每日动态</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">MY AI RADAR</p>
+        <h1>每天，少一点噪音。<br>多一点真正重要的 AI 动态。</h1>
+        <p class="hero__copy">汇集产品更新与官方发布，按时间整理成一份安静、可读的日常简报。</p>
+        <p class="last-updated" id="last-updated" aria-live="polite">正在同步最新动态…</p>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="filters" aria-labelledby="filter-title">
+        <div>
+          <p class="section-kicker">浏览方式</p>
+          <h2 id="filter-title">按来源筛选</h2>
+        </div>
+        <div class="filter-list" id="source-filters" role="group" aria-label="来源筛选"></div>
+      </section>
+
+      <section aria-live="polite" aria-busy="true" id="feed">
+        <div class="state-card" id="loading-state">
+          <span class="loader" aria-hidden="true"></span>
+          <p>正在整理今日雷达…</p>
+        </div>
+
+        <div class="state-card" id="error-state" hidden>
+          <p class="state-card__title">暂时无法读取动态</p>
+          <p>连接似乎开了个小差，请稍后再试。</p>
+          <button class="button button--secondary" id="retry-button" type="button">重新加载</button>
+        </div>
+
+        <div class="state-card" id="empty-state" hidden>
+          <p class="state-card__title">这里还没有动态</p>
+          <p>新的 AI 更新出现后，会按日期收录在这里。</p>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <div class="load-more-wrap">
+        <button class="button" id="load-more-button" type="button" hidden>加载更多动态</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>AI Radar · 保持好奇，也保持清醒。</p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

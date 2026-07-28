@@ -1,0 +1,63 @@
+{
+  "task": "T-003",
+  "feature": "001/website",
+  "passed": true,
+  "command": "npm run check; node --check public/app.js; static contract assertions; live HTTP assertions; browser acceptance",
+  "checks": [
+    {
+      "id": "T-003-TC-01",
+      "passed": true,
+      "evidence": "npm run check and node --check public/app.js exited 0"
+    },
+    {
+      "id": "T-003-TC-02",
+      "passed": true,
+      "evidence": "Browser opened http://127.0.0.1:3000/ and rendered 20 cards grouped under date headings with the newest data first"
+    },
+    {
+      "id": "T-003-TC-03",
+      "passed": true,
+      "evidence": "Live legacy records displayed 无摘要（旧数据）; renderCard conditionally displays summary and highlight when present"
+    },
+    {
+      "id": "T-003-TC-04",
+      "passed": true,
+      "evidence": "Live records with invalid or missing publishedAt displayed 发布时间未知; browser audit found no Invalid Date text"
+    },
+    {
+      "id": "T-003-TC-05",
+      "passed": true,
+      "evidence": "未知来源 appeared as a selectable filter and aria-pressed became true after selection. The live database had no non-empty sourceName records."
+    },
+    {
+      "id": "T-003-TC-06",
+      "passed": true,
+      "evidence": "Browser load-more interaction increased rendered cards from 20 to 40; client identity merging prevents duplicates and nextBefore controls button visibility"
+    },
+    {
+      "id": "T-003-TC-07",
+      "passed": true,
+      "evidence": "An empty HTTP fixture displayed the empty-state message with zero cards; an invalid MongoDB URI displayed a readable error and one retry button"
+    },
+    {
+      "id": "T-003-TC-08",
+      "passed": true,
+      "evidence": "At a 375x812 browser viewport, clientWidth and scrollWidth were both 375, with 40 visible cards and no horizontal overflow"
+    },
+    {
+      "id": "T-003-TC-09",
+      "passed": true,
+      "evidence": "Root HTML, CSS and JS returned 200 with nosniff; missing files and raw/encoded traversal variants returned JSON 404 without directory listings"
+    },
+    {
+      "id": "security",
+      "passed": true,
+      "evidence": "Client rendering uses textContent and DOM construction, not innerHTML"
+    },
+    {
+      "id": "diff",
+      "passed": true,
+      "evidence": "git diff --check exited 0"
+    }
+  ]
+}

@@ -1,8 +1,13 @@
 require('dotenv').config();
 
-const { getRuntimeConfig, validateApiServerEnv, validateHistoryApiEnv } = require('./config');
+const {
+  getRuntimeConfig,
+  validateApiServerEnv,
+  validateHistoryApiEnv,
+  validatePublicHistoryEnv
+} = require('./config');
 const { runRadar } = require('./radarRunner');
-const { readHistory } = require('./historyStore');
+const { readHistory, readPublicHistory } = require('./historyStore');
 
 let isRunning = false;
 
@@ -132,6 +137,101 @@ async function handleHistory(request, response) {
   }
 }
 
+function parsePublicQuery(request) {
+  const requestUrl = request.url || '';
+  const baseUrl = `http://${request.headers.host || 'localhost'}`;
+  const url = new URL(requestUrl, baseUrl);
+  const rawLimit = url.searchParams.get('limit');
+  const source = url.searchParams.get('source');
+  const rawBefore = url.searchParams.get('before');
+  const limit = rawLimit === null ? 50 : Number(rawLimit);
+
+  if (!Number.isInteger(limit) || limit <= 0 || limit > 100) {
+    return null;
+  }
+
+  if (source !== null && source.length > 100) {
+    return null;
+  }
+
+  if (rawBefore !== null && (!rawBefore || Number.isNaN(Date.parse(rawBefore)))) {
+    return null;
+  }
+
+  return {
+    source: source || undefined,
+    limit,
+    before: rawBefore ? new Date(rawBefore).toISOString() : undefined
+  };
+}
+
+function resolveGroupDate(item) {
+  const publishedTimestamp = Date.parse(item.publishedAt);
+  const createdTimestamp = Date.parse(item.createdAt);
+  const timestamp = Number.isNaN(publishedTimestamp) ? createdTimestamp : publishedTimestamp;
+
+  if (Number.isNaN(timestamp)) {
+    return '';
+  }
+
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(timestamp);
+}
+
+function toPublicItem(item) {
+  return {
+    name: item.name || '',
+    summary: item.summary || '',
+    highlight: item.highlight || '',
+    publishedAt: item.publishedAt || '',
+    sourceUrl: item.sourceUrl || '',
+    sourceName: item.sourceName || '',
+    createdAt: item.createdAt || '',
+    groupDate: resolveGroupDate(item)
+  };
+}
+
+async function handlePublicHistory(request, response) {
+  if (request.method !== 'GET') {
+    sendJson(response, 405, {
+      error: 'Method Not Allowed'
+    });
+    return;
+  }
+
+  const query = parsePublicQuery(request);
+  if (!query) {
+    sendJson(response, 400, {
+      error: 'Invalid query parameter'
+    });
+    return;
+  }
+
+  try {
+    const runtimeConfig = getRuntimeConfig();
+    validatePublicHistoryEnv(runtimeConfig);
+    const history = await readPublicHistory(runtimeConfig, query);
+
+    response.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60');
+    sendJson(response, 200, {
+      updatedAt: history.updatedAt,
+      total: history.items.length,
+      sources: history.sources,
+      items: history.items.map(toPublicItem),
+      nextBefore: history.nextBefore
+    });
+  } catch (error) {
+    console.error(`[public-history] ${error.message}`);
+    sendJson(response, 500, {
+      error: 'Service temporarily unavailable'
+    });
+  }
+}
+
 async function handleRun(request, response) {
   const runtimeConfig = getRuntimeConfig();
   validateApiServerEnv(runtimeConfig);
@@ -177,7 +277,11 @@ async function handleRun(request, response) {
 module.exports = {
   handleHealth,
   handleHistory,
+  handlePublicHistory,
   handleRun,
+  parsePublicQuery,
   readRequestBody,
-  sendJson
+  resolveGroupDate,
+  sendJson,
+  toPublicItem
 };

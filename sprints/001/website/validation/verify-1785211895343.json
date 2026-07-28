@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "command": "spec-verify",
+  "tests": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "project-check",
+        "passed": true,
+        "command": "npm run check"
+      },
+      {
+        "name": "diff-whitespace",
+        "passed": true,
+        "command": "git diff --check"
+      },
+      {
+        "name": "task-evidence",
+        "passed": true,
+        "details": "T-001 through T-004 are completed and each final validation JSON has passed=true"
+      },
+      {
+        "name": "feature-manual-acceptance",
+        "passed": true,
+        "details": "test-plan.md has no pending manual or semi-automatic scenario; local and Vercel Preview browser acceptance are recorded"
+      },
+      {
+        "name": "preview-deployment",
+        "passed": true,
+        "details": "Vercel deployment dpl_7R6B9sgmdfX1uRkSxzoCmRuGt5Zo remains READY with target=preview and Deployment Protection enabled"
+      },
+      {
+        "name": "production-deployment",
+        "passed": true,
+        "details": "Vercel deployment dpl_6Eyg1RmXt1ZdNYDXDCRXaohuW8ME is READY at https://my-ai-radar.vercel.app; anonymous requests do not redirect to login and production HTML has no Vercel Toolbar injection"
+      }
+    ]
+  },
+  "tasks": {
+    "passed": true
+  },
+  "manualAcceptance": {
+    "passed": true,
+    "pending": false
+  },
+  "scopeReview": {
+    "passed": true,
+    "changedFiles": [
+      ".agents/skills/spec-workflow/SKILL.md",
+      ".agents/skills/spec-workflow/agents/openai.yaml",
+      ".ai/spec-workflow/active-feature.json",
+      ".ai/spec-workflow/adapters/default.json",
+      ".ai/spec-workflow/gates.md",
+      ".ai/spec-workflow/install.json",
+      ".ai/spec-workflow/package-lock.json",
+      ".ai/spec-workflow/package.json",
+      ".ai/spec-workflow/project-adapter.json",
+      ".ai/spec-workflow/project-status-metrics.md",
+      ".ai/spec-workflow/protocol.md",
+      ".ai/spec-workflow/scripts/new-session.mjs",
+      ".ai/spec-workflow/scripts/spec-analyze.mjs",
+      ".ai/spec-workflow/scripts/spec-archive.mjs",
+      ".ai/spec-workflow/scripts/spec-audit.mjs",
+      ".ai/spec-workflow/scripts/spec-clarify.mjs",
+      ".ai/spec-workflow/scripts/spec-close.mjs",
+      ".ai/spec-workflow/scripts/spec-guard.mjs",
+      ".ai/spec-workflow/scripts/spec-handoff.mjs",
+      ".ai/spec-workflow/scripts/spec-implement.mjs",
+      ".ai/spec-workflow/scripts/spec-lifecycle.mjs",
+      ".ai/spec-workflow/scripts/spec-new.mjs",
+      ".ai/spec-workflow/scripts/spec-next.mjs",
+      ".ai/spec-workflow/scripts/spec-plan.mjs",
+      ".ai/spec-workflow/scripts/spec-project-status.mjs",
+      ".ai/spec-workflow/scripts/spec-resume.mjs",
+      ".ai/spec-workflow/scripts/spec-review.mjs",
+      ".ai/spec-workflow/scripts/spec-status.mjs",
+      ".ai/spec-workflow/scripts/spec-sync.mjs",
+      ".ai/spec-workflow/scripts/spec-tasks.mjs",
+      ".ai/spec-workflow/scripts/spec-verify.mjs",
+      ".ai/spec-workflow/scripts/validate-state.mjs",
+      ".ai/spec-workflow/state.schema.json",
+      ".ai/spec-workflow/templates/plan.md",
+      ".ai/spec-workflow/templates/recover-context.md",
+      ".ai/spec-workflow/templates/spec.md",
+      ".ai/spec-workflow/templates/task.md",
+      ".ai/spec-workflow/templates/test-plan.md",
+      ".ai/spec-workflow/templates/to-be-confirm.md",
+      ".ai/spec-workflow/templates/to-do.md",
+      ".claude/commands/spec-approve.md",
+      ".claude/commands/spec-archive.md",
+      ".claude/commands/spec-audit.md",
+      ".claude/commands/spec-close.md",
+      ".claude/commands/spec-handoff.md",
+      ".claude/commands/spec-help.md",
+      ".claude/commands/spec-implement.md",
+      ".claude/commands/spec-new.md",
+      ".claude/commands/spec-next.md",
+      ".claude/commands/spec-project-status.md",
+      ".claude/commands/spec-review.md",
+      ".claude/commands/spec-status.md",
+      ".claude/commands/spec-sync.md",
+      ".claude/commands/spec-verify.md",
+      ".claude/settings.json",
+      "CLAUDE.md",
+      "README.md",
+      "api/public/history.js",
+      "package.json",
+      "public/app.js",
+      "public/index.html",
+      "public/styles.css",
+      "sprints/001/website/feat.md",
+      "sprints/001/website/plan.md",
+      "sprints/001/website/requirement.md",
+      "sprints/001/website/state.json",
+      "sprints/001/website/task-01-summary-highlight-sourcename.md",
+      "sprints/001/website/task-02-api-public-history.md",
+      "sprints/001/website/task-03-task.md",
+      "sprints/001/website/task-04-task.md",
+      "sprints/001/website/test-plan.md",
+      "sprints/001/website/to-be-confirm.md",
+      "sprints/001/website/to-do.md",
+      "sprints/001/website/validation/T-001-validation.json",
+      "sprints/001/website/validation/T-002-validation.json",
+      "sprints/001/website/validation/T-003-validation.json",
+      "sprints/001/website/validation/T-004-predeploy.json",
+      "sprints/001/website/validation/T-004-validation.json",
+      "sprints/001/website/validation/analyze-50ab619e9df486e43d7cfa127c7f75a9a3f4ac721760603313a18c5580b60a14.json",
+      "sprints/001/website/validation/archive-record.json",
+      "sprints/001/website/validation/audit.json",
+      "sprints/001/website/validation/production-deploy-validation.json",
+      "sprints/001/website/validation/spec-verify-input.json",
+      "sprints/001/website/validation/verify-1785211352962.json",
+      "sprints/001/website/validation/verify-1785211668865.json",
+      "src/config.js",
+      "src/historyStore.js",
+      "src/httpHandlers.js",
+      "src/processor.js",
+      "src/server.js",
+      "todo.md"
+    ],
+    "violations": []
+  },
+  "specConsistency": {
+    "passed": true,
+    "findings": [
+      {
+        "level": "info",
+        "code": "PUBLIC_ROUTE_CONTRACT_ALIGNED",
+        "message": "The user-approved feat.md correction now matches plan.md and the verified implementation: Vercel maps api/public/history.js by file path, while src/server.js registers the local route; no rewrite is required."
+      },
+      {
+        "level": "info",
+        "code": "VERCEL_EDGE_CACHE_NORMALIZATION",
+        "message": "The handler sets public, max-age=60, s-maxage=60; the Vercel Preview response exposes public, max-age=60 after edge normalization. Caching remains active."
+      }
+    ],
+    "comparedArtifacts": [
+      "sprints/001/website/requirement.md",
+      "sprints/001/website/feat.md",
+      "sprints/001/website/plan.md",
+      "sprints/001/website/task-01-summary-highlight-sourcename.md",
+      "sprints/001/website/task-02-api-public-history.md",
+      "sprints/001/website/task-03-task.md",
+      "sprints/001/website/task-04-task.md",
+      "src/config.js",
+      "src/historyStore.js",
+      "src/httpHandlers.js",
+      "src/processor.js",
+      "src/server.js",
+      "api/public/history.js",
+      "public/index.html",
+      "public/styles.css",
+      "public/app.js",
+      "package.json",
+      "vercel.json"
+    ]
+  },
+  "executedAt": "2026-07-28T04:11:35.339Z"
+}

@@ -1,0 +1,33 @@
+{
+  "feature": "001/website",
+  "passed": true,
+  "command": "vercel deploy --prod --yes; anonymous production HTTP assertions; vercel inspect",
+  "deployment": {
+    "id": "dpl_6Eyg1RmXt1ZdNYDXDCRXaohuW8ME",
+    "target": "production",
+    "status": "READY",
+    "canonicalUrl": "https://my-ai-radar.vercel.app"
+  },
+  "checks": [
+    {
+      "name": "anonymous-root",
+      "passed": true,
+      "details": "GET / returned 200 at the canonical URL without a Vercel login redirect"
+    },
+    {
+      "name": "toolbar-absent",
+      "passed": true,
+      "details": "Production HTML contained no Vercel Toolbar, feedback script, or login markup"
+    },
+    {
+      "name": "public-history",
+      "passed": true,
+      "details": "GET /api/public/history returned 200 and 50 allowlisted items"
+    },
+    {
+      "name": "authorization-regression",
+      "passed": true,
+      "details": "Anonymous POST /run and GET /history returned 401; authorized GET /history returned 200"
+    }
+  ]
+}

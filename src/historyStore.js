@@ -60,6 +60,49 @@ async function readHistory(config) {
   };
 }
 
+async function readPublicHistory(config, { source, limit, before }) {
+  const collection = await getHistoryCollection(config);
+  const filter = {};
+
+  if (source) {
+    filter.sourceName = source;
+  }
+
+  if (before) {
+    filter.createdAt = { $lt: before };
+  }
+
+  const [itemsWithExtra, sources] = await Promise.all([
+    collection
+      .find(filter, {
+        projection: {
+          _id: 0,
+          name: 1,
+          summary: 1,
+          highlight: 1,
+          publishedAt: 1,
+          sourceUrl: 1,
+          sourceName: 1,
+          createdAt: 1
+        }
+      })
+      .sort({ createdAt: -1 })
+      .limit(limit + 1)
+      .toArray(),
+    collection.distinct('sourceName', { sourceName: { $type: 'string', $ne: '' } })
+  ]);
+
+  const hasMore = itemsWithExtra.length > limit;
+  const items = itemsWithExtra.slice(0, limit);
+
+  return {
+    updatedAt: items[0]?.createdAt || null,
+    sources: sources.sort((left, right) => left.localeCompare(right)),
+    items,
+    nextBefore: hasMore ? items.at(-1)?.createdAt || null : null
+  };
+}
+
 function createFingerprint(item) {
   return `${item.name || ''}|${item.publishedAt || ''}|${item.sourceUrl || ''}`.trim().toLowerCase();
 }
@@ -85,8 +128,11 @@ async function appendHistory(config, items) {
         $setOnInsert: {
           fingerprint,
           name: item.name,
+          summary: item.summary || '',
+          highlight: item.highlight || '',
           publishedAt: item.publishedAt || '',
           sourceUrl: item.sourceUrl,
+          sourceName: item.sourceName || '',
           createdAt: now
         }
       },
@@ -115,5 +161,6 @@ module.exports = {
   appendHistory,
   closeMongoClient,
   createFingerprint,
-  readHistory
+  readHistory,
+  readPublicHistory
 };

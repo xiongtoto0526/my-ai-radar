@@ -1,0 +1,57 @@
+{
+  "task": "T-004",
+  "feature": "001/website",
+  "passed": true,
+  "command": "npm run check; Vercel preview deploy; vercel inspect; vercel curl; authenticated browser acceptance",
+  "deployment": {
+    "id": "dpl_7R6B9sgmdfX1uRkSxzoCmRuGt5Zo",
+    "target": "preview",
+    "status": "READY",
+    "url": "https://my-ai-radar-cvy5sssr6-xiongtoto0526s-projects.vercel.app",
+    "productionPromoted": false,
+    "commitOrPushPerformed": false,
+    "deploymentProtection": true
+  },
+  "checks": [
+    {
+      "id": "T-004-TC-01",
+      "passed": true,
+      "evidence": "npm run check exited 0 and explicitly checked api/public/history.js and public/app.js"
+    },
+    {
+      "id": "T-004-TC-02",
+      "passed": true,
+      "evidence": "package.json dependencies remained unchanged; only scripts.check changed"
+    },
+    {
+      "id": "T-004-TC-03",
+      "passed": true,
+      "evidence": "The READY preview root returned the AI Radar HTML through authenticated Vercel curl and rendered the grouped history list in an authenticated browser. No vercel.json fallback was needed."
+    },
+    {
+      "id": "T-004-TC-04",
+      "passed": true,
+      "evidence": "Authenticated preview request to /api/public/history returned 200 with 50 allowlisted items and edge cache-control max-age=60. Vercel normalized the handler's s-maxage directive at the edge."
+    },
+    {
+      "id": "T-004-TC-05",
+      "passed": true,
+      "evidence": "POST /run without the business API key returned 401 Unauthorized"
+    },
+    {
+      "id": "T-004-TC-06",
+      "passed": true,
+      "evidence": "GET /history without the business API key returned 401; the same endpoint with the configured x-api-key returned 200 and the existing history response structure"
+    },
+    {
+      "id": "deployment-safety",
+      "passed": true,
+      "evidence": "Deployment target was preview; no production promotion, commit, or push occurred"
+    },
+    {
+      "id": "diff",
+      "passed": true,
+      "evidence": "git diff --check exited 0; Vercel binding and .env.local are excluded through local .git/info/exclude without a versioned .gitignore change"
+    }
+  ]
+}

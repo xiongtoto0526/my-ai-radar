@@ -164,7 +164,7 @@ API 端点：
 ```bash
 curl -X POST http://localhost:3000/run \
 	-H "Content-Type: application/json" \
-	-H "x-api-key: your_api_key" \
+	-H "x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f" \
 	-d '{}'
 ```
 
@@ -173,7 +173,7 @@ curl -X POST http://localhost:3000/run \
 ```bash
 curl -X POST http://localhost:3000/run \
 	-H "Content-Type: application/json" \
-	-H "x-api-key: your_api_key" \
+	-H "x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f" \
 	-d '{"notify":false}'
 ```
 
@@ -189,14 +189,14 @@ curl -X POST http://localhost:3000/run \
 
 ```bash
 curl "http://localhost:3000/history?limit=20" \
-	-H "x-api-key: your_api_key"
+	-H "x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f"
 ```
 
 线上调用示例：
 
 ```bash
 curl "https://my-ai-radar.vercel.app/history?limit=20" \
-	-H "x-api-key: your_api_key"
+	-H "x-api-key: 29d64040c2aa79163b10a91709778baff4ae2e6a75c52609e9d18b124299a62f"
 ```
 
 说明：

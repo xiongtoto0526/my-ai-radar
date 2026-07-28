@@ -111,3 +111,29 @@
 - 发布时间可提取并展示
 - GitHub Actions 可自动定时执行
 - 历史记录可通过 MongoDB 去重
+
+## Archived Feature Deltas
+
+<!-- SPEC-ARCHIVE:001/website -->
+## 能力 Delta
+
+> 相对能力活文档：`docs/feat.md`
+
+### ADDED
+
+- 公开只读的历史内容浏览页面（零构建原生 HTML/CSS/JS，桌面 + 移动）。
+- 免密钥的只读历史数据接口（新增独立公开路由，带 60s `Cache-Control`）。
+- 历史条目按来源筛选、按时间维度分组浏览。
+
+### MODIFIED
+
+- 历史库写入能力：由「仅存去重所需字段」扩展为「同时持久化 LLM 摘要与亮点」（`src/historyStore.js` / `src/radarRunner.js`）。
+- 历史条目数据结构：新增可选字段 `summary`、`highlight`、`sourceName`。
+- HTTP 服务能力：新增静态资源与只读数据路由（`src/server.js`、`api/`）；现有 `vercel.json` rewrite 保持不变，鉴权边界按 R-004 保持。
+
+### REMOVED
+
+- 无
+
+> 没有对外能力变化时明确填写"无能力变化"，不得删除本节。
+

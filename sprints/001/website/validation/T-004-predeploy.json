@@ -1,0 +1,45 @@
+{
+  "task": "T-004",
+  "feature": "001/website",
+  "passed": false,
+  "status": "waiting_for_human",
+  "command": "npm run check; package.json assertions; git diff --check",
+  "checks": [
+    {
+      "id": "T-004-TC-01",
+      "status": "passed",
+      "evidence": "npm run check exited 0 and its command output explicitly included api/public/history.js and public/app.js"
+    },
+    {
+      "id": "T-004-TC-02",
+      "status": "passed",
+      "evidence": "dependencies remained exactly dotenv ^17.2.3 and mongodb ^7.1.0; package.json changed only scripts.check"
+    },
+    {
+      "id": "T-004-TC-03",
+      "status": "pending",
+      "blockedBy": "deploy_approval_required"
+    },
+    {
+      "id": "T-004-TC-04",
+      "status": "pending",
+      "blockedBy": "deploy_approval_required"
+    },
+    {
+      "id": "T-004-TC-05",
+      "status": "pending",
+      "blockedBy": "deploy_approval_required"
+    },
+    {
+      "id": "T-004-TC-06",
+      "status": "pending",
+      "blockedBy": "deploy_approval_required"
+    }
+  ],
+  "deploymentGate": {
+    "target": "Vercel preview for the existing my-ai-radar project",
+    "impact": "Publishes the current feature changes to an externally reachable preview and may require commit/push depending on the project workflow",
+    "rollback": "Remove or roll back the preview deployment; no database migration or production-data write is part of this task",
+    "approvalRequired": true
+  }
+}

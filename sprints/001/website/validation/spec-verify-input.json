@@ -1,0 +1,71 @@
+{
+  "feature": "001/website",
+  "passed": true,
+  "checks": [
+    {
+      "name": "project-check",
+      "passed": true,
+      "command": "npm run check"
+    },
+    {
+      "name": "diff-whitespace",
+      "passed": true,
+      "command": "git diff --check"
+    },
+    {
+      "name": "task-evidence",
+      "passed": true,
+      "details": "T-001 through T-004 are completed and each final validation JSON has passed=true"
+    },
+    {
+      "name": "feature-manual-acceptance",
+      "passed": true,
+      "details": "test-plan.md has no pending manual or semi-automatic scenario; local and Vercel Preview browser acceptance are recorded"
+    },
+    {
+      "name": "preview-deployment",
+      "passed": true,
+      "details": "Vercel deployment dpl_7R6B9sgmdfX1uRkSxzoCmRuGt5Zo remains READY with target=preview and Deployment Protection enabled"
+    },
+    {
+      "name": "production-deployment",
+      "passed": true,
+      "details": "Vercel deployment dpl_6Eyg1RmXt1ZdNYDXDCRXaohuW8ME is READY at https://my-ai-radar.vercel.app; anonymous requests do not redirect to login and production HTML has no Vercel Toolbar injection"
+    }
+  ],
+  "specConsistency": {
+    "passed": true,
+    "comparedArtifacts": [
+      "sprints/001/website/requirement.md",
+      "sprints/001/website/feat.md",
+      "sprints/001/website/plan.md",
+      "sprints/001/website/task-01-summary-highlight-sourcename.md",
+      "sprints/001/website/task-02-api-public-history.md",
+      "sprints/001/website/task-03-task.md",
+      "sprints/001/website/task-04-task.md",
+      "src/config.js",
+      "src/historyStore.js",
+      "src/httpHandlers.js",
+      "src/processor.js",
+      "src/server.js",
+      "api/public/history.js",
+      "public/index.html",
+      "public/styles.css",
+      "public/app.js",
+      "package.json",
+      "vercel.json"
+    ],
+    "findings": [
+      {
+        "level": "info",
+        "code": "PUBLIC_ROUTE_CONTRACT_ALIGNED",
+        "message": "The user-approved feat.md correction now matches plan.md and the verified implementation: Vercel maps api/public/history.js by file path, while src/server.js registers the local route; no rewrite is required."
+      },
+      {
+        "level": "info",
+        "code": "VERCEL_EDGE_CACHE_NORMALIZATION",
+        "message": "The handler sets public, max-age=60, s-maxage=60; the Vercel Preview response exposes public, max-age=60 after edge normalization. Caching remains active."
+      }
+    ]
+  }
+}

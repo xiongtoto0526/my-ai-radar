@@ -1,0 +1,63 @@
+{
+  "task": "T-002",
+  "passed": true,
+  "command": "npm run check; node --check api/public/history.js; helper assertions; live HTTP assertions on localhost:3000",
+  "executedAt": "2026-07-28T03:29:00.000Z",
+  "checks": [
+    {
+      "id": "T-002-TC-01",
+      "passed": true,
+      "evidence": "npm run check and node --check api/public/history.js exited 0"
+    },
+    {
+      "id": "T-002-TC-02",
+      "passed": true,
+      "evidence": "Anonymous GET /api/public/history returned 200 with items, sources, nextBefore and Cache-Control"
+    },
+    {
+      "id": "T-002-TC-03",
+      "passed": true,
+      "evidence": "All 50 returned items had exactly the public whitelist plus groupDate; no _id or fingerprint"
+    },
+    {
+      "id": "T-002-TC-04",
+      "passed": true,
+      "evidence": "limit=-1, limit=abc and before=xx each returned 400 with the fixed Invalid query parameter body"
+    },
+    {
+      "id": "T-002-TC-05",
+      "passed": true,
+      "evidence": "The MongoDB query applies exact sourceName matching before sort/limit. Live data had zero non-empty sourceName values, so the data-dependent curl branch was not applicable."
+    },
+    {
+      "id": "T-002-TC-06",
+      "passed": true,
+      "evidence": "POST /run without credentials returned 401 Unauthorized"
+    },
+    {
+      "id": "T-002-TC-07",
+      "passed": true,
+      "evidence": "GET /history without credentials returned 401; the same request with the configured x-api-key returned 200 and an items array"
+    },
+    {
+      "id": "T-002-TC-08",
+      "passed": true,
+      "evidence": "Direct handler invocation with an invalid MongoDB URI returned 500 with only Service temporarily unavailable"
+    },
+    {
+      "id": "pagination",
+      "passed": true,
+      "evidence": "Two limit=10 pages using nextBefore had no repeated item identity keys"
+    },
+    {
+      "id": "method",
+      "passed": true,
+      "evidence": "POST /api/public/history returned 405"
+    },
+    {
+      "id": "diff",
+      "passed": true,
+      "evidence": "git diff --check exited 0"
+    }
+  ]
+}

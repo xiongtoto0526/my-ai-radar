@@ -179,6 +179,12 @@ function validateHistoryApiEnv(config) {
   }
 }
 
+function validatePublicHistoryEnv(config) {
+  if (!config.mongodbUri) {
+    throw new Error('Missing required environment variables: MONGODB_URI');
+  }
+}
+
 module.exports = {
   DEFAULT_TARGET_SITES,
   getRuntimeConfig,
@@ -186,5 +192,6 @@ module.exports = {
   getDefaultFallbackModels,
   validateApiServerEnv,
   validateHistoryApiEnv,
+  validatePublicHistoryEnv,
   validateRequiredEnv
 };

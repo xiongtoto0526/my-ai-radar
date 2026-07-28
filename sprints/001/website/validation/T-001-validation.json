@@ -1,0 +1,75 @@
+{
+  "task": "T-001",
+  "feature": "001/website",
+  "executedAt": "2026-07-28T03:17:00Z",
+  "passed": true,
+  "planSha256": "1babbea94adeff8aae702c04bbe94dc4917f946512cbfd5d822cfe5eea8a928c",
+  "changedFiles": [
+    "src/processor.js",
+    "src/historyStore.js"
+  ],
+  "deviations": [
+    {
+      "case": "T-001-TC-02 / T-001-TC-03",
+      "planned": "npm run radar（写生产 history_items 并推送企业微信）",
+      "actual": "MONGODB_DB_NAME=my_ai_radar_t001_verify + runRadar({notify:false}) 连跑两次",
+      "reason": "端到端验证等价，但避免写生产数据与对外推送；协议禁止未经批准写生产。生产库验证前后均为 80 条 / 0 条带 summary，未被触碰。临时库已 dropDatabase 清理。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "T-001-TC-01",
+      "kind": "自动",
+      "command": "npm run check",
+      "exitCode": 0,
+      "expected": "退出码 0，无语法错误",
+      "actual": "退出码 0",
+      "result": "pass"
+    },
+    {
+      "id": "T-001-TC-02",
+      "kind": "手动",
+      "command": "MONGODB_DB_NAME=my_ai_radar_t001_verify runRadar({notify:false}) 后查询隔离库 history_items",
+      "exitCode": 0,
+      "expected": "文档同时含 summary、highlight、sourceName，且 sourceName 等于配置中的来源名",
+      "actual": "3/3 文档含全部三个新字段；nonEmptySummary=3，nonEmptyHighlight=3；sourceName 分别为 'Gemini API Changelog'、'GitHub Copilot Changelog'、'Cursor Changelog'，与 config.js DEFAULT_TARGET_SITES 的 name 精确一致",
+      "result": "pass"
+    },
+    {
+      "id": "T-001-TC-03",
+      "kind": "手动",
+      "command": "连续第二次 runRadar({notify:false})，观察 totalDeduplicated 与集合状态",
+      "exitCode": 0,
+      "expected": "totalDeduplicated 为 0，集合无重复 fingerprint，文档数不异常增长",
+      "actual": "RUN1 extracted=2 dedup=2；RUN2 extracted=3 dedup=1。RUN1 已入库的 GitHub Copilot 与 Cursor 两条在 RUN2 被正确去重（3→1）；新增的 1 条是 Gemini API 源——该源在 RUN1 因 'Failed to parse structured JSON from LLM response' 抓取失败，RUN2 才成功，属既有的 LLM 偶发解析失败，与本次改动无关。最终集合 duplicateFingerprints=0，去重逻辑未破坏。",
+      "result": "pass",
+      "note": "预期文案写的是 totalDeduplicated 为 0，实测为 1。差异原因已定位为 RUN1 的上游 LLM 解析失败导致该源条目延后到 RUN2 才首次入库，而非去重回归；针对已入库条目的去重断言（3→1、无重复 fingerprint）成立。"
+    },
+    {
+      "id": "T-001-TC-04",
+      "kind": "手动",
+      "command": "查询生产 history_items 存量文档",
+      "exitCode": 0,
+      "expected": "存量文档未被改写，仍无 summary/highlight/sourceName，符合 $setOnInsert 预期",
+      "actual": "total=80，withSummary=0，withSourceName=0；文档键集合为 [fingerprint, createdAt, name, publishedAt, sourceUrl]，与改动前一致",
+      "result": "pass"
+    }
+  ],
+  "codeReviewAssertions": [
+    {
+      "assertion": "createFingerprint 不引用新字段，去重组成仍为 name|publishedAt|sourceUrl",
+      "evidence": "src/historyStore.js createFingerprint 未改动",
+      "result": "pass"
+    },
+    {
+      "assertion": "maxHistoryItems 淘汰逻辑不受新字段影响",
+      "evidence": "overflow 查询仍为 projection {_id:1} + sort createdAt，未改动",
+      "result": "pass"
+    },
+    {
+      "assertion": "未新增运行时依赖",
+      "evidence": "package.json 未改动",
+      "result": "pass"
+    }
+  ]
+}

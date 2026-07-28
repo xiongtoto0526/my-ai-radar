@@ -286,7 +286,8 @@ function sanitizeItems(items, source) {
       summary: String(item.summary || '').trim(),
       highlight: String(item.highlight || '').trim(),
       publishedAt: String(item.publishedAt || source.officialPublishedAt || '').trim(),
-      sourceUrl: source.entryUrl || source.sourceUrl
+      sourceUrl: source.entryUrl || source.sourceUrl,
+      sourceName: String(source.name || '').trim()
     }))
     .filter((item) => item.name && item.summary && item.highlight);
 }

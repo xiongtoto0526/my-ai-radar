@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "feature": "001/website",
+  "skipped": true,
+  "target": "docs/feat.md",
+  "deltaSha256": "97b439f37cb8ed1f6dac4c54cd6c0269911c3bf95f4fb9b65d760d956337cb94",
+  "proposalHash": "6e1a4a84e2943f529d9b0b358822179ecec059bdb897a93ee9da71ff918420af",
+  "appliedAt": "2026-07-28T04:10:12.166Z"
+}
