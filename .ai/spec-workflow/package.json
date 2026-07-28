@@ -1,0 +1,9 @@
+{
+  "name": "@local/spec-workflow-runtime",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ajv": "^6.0.0"
+  }
+}

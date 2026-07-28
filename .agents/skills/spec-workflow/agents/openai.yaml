@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Workflow"
+  short_description: "Safely operate the project spec workflow"
+  default_prompt: "Use $spec-workflow to show the current feature status and safely continue to the next gate."

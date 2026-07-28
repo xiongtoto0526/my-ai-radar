@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node .ai/spec-workflow/scripts/spec-next.mjs)",
+      "Bash(node .ai/spec-workflow/scripts/spec-clarify.mjs --state=sprints/001/website/state.json)",
+      "Bash(shasum -a 256 sprints/001/website/feat.md)",
+      "Bash(node -e \"const s=require\\('./sprints/001/website/state.json'\\);console.log\\(s.artifacts.spec.sha256, '| phase='+s.phase, 'approvals.clarify='+JSON.stringify\\(s.approvals.clarify\\)\\)\")",
+      "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\);console.log\\(JSON.stringify\\({ready:j.ready,structuralGaps:j.structuralGaps,blockedBy:j.blockedBy}\\)\\)}\\)\")",
+      "Bash(node .ai/spec-workflow/scripts/spec-guard.mjs apply sprints/001/website/state.json spec_ready --project-root=.)",
+      "Bash(node -e \"let d='';process.stdin.on\\('data',c=>d+=c\\).on\\('end',\\(\\)=>{const j=JSON.parse\\(d\\);console.log\\(JSON.stringify\\({allowed:j.allowed,from:j.from,to:j.to,phase:j.state?.phase,status:j.state?.status}\\)\\)}\\)\")",
+      "Bash(node .ai/spec-workflow/scripts/spec-plan.mjs create --state=sprints/001/website/state.json --project-root=. --requirement-ids=R-001,R-002,R-003,R-004,R-005,R-006,R-007,R-008,R-009,R-010 '--design-map=R-001=radarRunner 保留 LLM 的 summary/highlight 并透传给 appendHistory 落库,R-002=写入时补 sourceName 字段（取配置 source.name）,R-003=新增免密公开只读路由 GET /api/public/history,R-004=/run 与 /history 鉴权逻辑零改动；公开路由独立实现不复用 ensureAuthorized,R-005=公开路由按字段白名单输出；异常统一返回通用错误信息,R-006=服务端按 Asia/Shanghai 归组；publishedAt 可解析优先否则回落 createdAt,R-007=公开路由支持 source 查询参数；前端来源筛选器,R-008=前端对缺 summary 条目渲染「无摘要（旧数据）」标注,R-009=响应式 CSS；375px 视口单列布局无横向滚动,R-010=仅用 Node 内置模块与现有 mongodb 驱动实现；不新增 dependencies' '--summary=在现有零构建 Node 服务上，新增一条免密公开只读路由与一套原生 HTML/CSS/JS 静态页面，并让雷达写入历史时补齐 summary、highlight、sourceName 三个可选字段。写操作鉴权与既有 GET /history 语义完全不动，公开能力通过独立路由承载。' --risks=database_or_production_data,public_api_or_breaking_change,security_or_permission_boundary,deployment_model)",
+      "Bash(node .ai/spec-workflow/scripts/spec-plan.mjs check --state=sprints/001/website/state.json --project-root=.)",
+      "Bash(node .ai/spec-workflow/scripts/spec-guard.mjs apply sprints/001/website/state.json plan --project-root=.)",
+      "Bash(node .ai/spec-workflow/scripts/spec-guard.mjs apply sprints/001/website/state.json plan_review --project-root=.)",
+      "Bash(node -e \"const s=require\\('./sprints/001/website/state.json'\\);console.log\\(JSON.stringify\\({phase:s.phase,status:s.status}\\)\\)\")",
+      "Bash(node .ai/spec-workflow/scripts/spec-tasks.mjs create --state=sprints/001/website/state.json --project-root=. --definitions=/private/tmp/claude-501/-Users-xmaster-Documents-code-vibe-my-ai-radar/6320da01-1421-4db5-a765-033e6b7398d3/scratchpad/task-definitions.json)"
+    ]
+  }
+}

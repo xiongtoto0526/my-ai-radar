@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "projectRoot": ".",
+  "featureRootPattern": "sprints/{sprintId}/{featureName}",
+  "activeFeaturePath": ".ai/spec-workflow/active-feature.json",
+  "artifacts": {
+    "originalRequirement": { "path": "requirement.md", "mode": "read_only", "required": true },
+    "spec": { "path": "feat.md", "mode": "read_write", "required": true },
+    "plan": { "path": "plan.md", "mode": "read_write", "requiredForProfiles": ["full"] },
+    "tasks": { "glob": "task-*.md", "mode": "read_write", "required": true },
+    "clarify": { "path": "to-be-confirm.md", "mode": "read_write", "requiredForProfiles": ["full"] },
+    "featureVerification": { "path": "test-plan.md", "mode": "read_write", "requiredForProfiles": ["full"] },
+    "todo": { "path": "to-do.md", "legacyAliases": ["todo.md"], "mode": "read_write", "required": true, "preserveOnArchive": true },
+    "workflowState": { "path": "state.json", "mode": "guard_only", "required": true, "commitToGit": true },
+    "recoverySnapshot": { "path": "recover-context.md", "mode": "read_write", "required": false, "commitToGit": false, "overwrite": true }
+  },
+  "livingSpecs": { "root": "docs", "glob": "**/*.md", "modeInP0": "read_only" },
+  "governance": { "entry": "AGENTS.md", "sharedRules": [], "copyIntoKernel": false },
+  "commands": { "promptSource": null, "claudeCommands": ".claude/commands", "reuseByReference": true },
+  "policies": {
+    "p0StopsAtImplementGate": true,
+    "p0BusinessCodeWritesAllowed": false,
+    "requirementWritesAllowed": false,
+    "clientHooksRequired": false,
+    "commitGate": "project_config",
+    "pushGate": "human",
+    "publishGate": "human",
+    "deployGate": "human",
+    "planReviewHumanRequiredFor": [
+      "database_or_production_data",
+      "public_api_or_breaking_change",
+      "security_or_permission_boundary",
+      "deployment_model",
+      "approved_scope_expansion"
+    ]
+  },
+  "validationCommands": {}
+}

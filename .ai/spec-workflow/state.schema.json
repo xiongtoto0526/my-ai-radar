@@ -1,0 +1,490 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://spec-workflow.local/state.schema.json",
+  "title": "Spec Workflow State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "feature",
+    "profile",
+    "planMode",
+    "active",
+    "phase",
+    "status",
+    "artifacts",
+    "approvals",
+    "approvedScope",
+    "currentTask",
+    "blockedBy",
+    "validationEvidence",
+    "nextAction",
+    "requiresApprovalBefore",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "feature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "full",
+        "tweak",
+        "hotfix"
+      ]
+    },
+    "planMode": {
+      "enum": [
+        "plan",
+        "simple-plan"
+      ]
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "phase": {
+      "enum": [
+        "draft",
+        "clarify",
+        "spec_ready",
+        "plan",
+        "plan_review",
+        "tasks",
+        "analyze",
+        "implement",
+        "verify",
+        "sync",
+        "review",
+        "ready_to_close",
+        "archive",
+        "closed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "in_progress",
+        "waiting_for_human",
+        "blocked",
+        "failed",
+        "completed",
+        "superseded"
+      ]
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalRequirement",
+        "spec",
+        "plan",
+        "tasks",
+        "clarify",
+        "featureVerification",
+        "todo",
+        "recoverySnapshot"
+      ],
+      "properties": {
+        "originalRequirement": {
+          "$ref": "#/definitions/artifact"
+        },
+        "spec": {
+          "$ref": "#/definitions/artifact"
+        },
+        "plan": {
+          "$ref": "#/definitions/nullableArtifact"
+        },
+        "tasks": {
+          "$ref": "#/definitions/artifactSet"
+        },
+        "clarify": {
+          "$ref": "#/definitions/nullableArtifact"
+        },
+        "featureVerification": {
+          "$ref": "#/definitions/nullableArtifact"
+        },
+        "todo": {
+          "$ref": "#/definitions/artifact"
+        },
+        "recoverySnapshot": {
+          "$ref": "#/definitions/nullableArtifact"
+        }
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clarify",
+        "planReview"
+      ],
+      "properties": {
+        "clarify": {
+          "$ref": "#/definitions/nullableApproval"
+        },
+        "planReview": {
+          "$ref": "#/definitions/nullableApproval"
+        }
+      }
+    },
+    "approvedScope": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "currentTask": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blockedBy": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lastValidation": {
+      "$ref": "#/definitions/nullableValidation"
+    },
+    "validationEvidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "nextAction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiresApprovalBefore": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "commit",
+          "push",
+          "publish",
+          "deploy",
+          "database_write",
+          "production_change"
+        ]
+      }
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "planMode": {
+            "const": "plan"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "enum": [
+              "tweak",
+              "hotfix"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "planMode": {
+            "const": "simple-plan"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "spec_ready",
+              "plan",
+              "plan_review",
+              "tasks",
+              "analyze",
+              "implement",
+              "verify",
+              "sync",
+              "review",
+              "ready_to_close",
+              "archive",
+              "closed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "properties": {
+              "spec": {
+                "properties": {
+                  "sha256": {
+                    "$ref": "#/definitions/sha256"
+                  }
+                },
+                "required": [
+                  "sha256"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "tasks",
+              "analyze",
+              "implement",
+              "verify",
+              "sync",
+              "review",
+              "ready_to_close",
+              "archive",
+              "closed"
+            ]
+          },
+          "profile": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "properties": {
+              "plan": {
+                "allOf": [
+                  {
+                    "$ref": "#/definitions/artifact"
+                  },
+                  {
+                    "required": [
+                      "sha256"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "implement"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "in_progress",
+              "waiting_for_human",
+              "blocked",
+              "failed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "closed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "active": {
+            "const": false
+          },
+          "status": {
+            "const": "completed"
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/definitions/sha256"
+        }
+      }
+    },
+    "nullableArtifact": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifactSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "glob",
+        "files"
+      ],
+      "properties": {
+        "glob": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/artifact"
+          }
+        },
+        "sha256": {
+          "$ref": "#/definitions/sha256"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved",
+        "artifacts",
+        "approvedAt"
+      ],
+      "properties": {
+        "approved": {
+          "const": true
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "$ref": "#/definitions/sha256"
+              }
+            }
+          }
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "nullableApproval": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/approval"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "passed",
+        "executedAt",
+        "evidencePath"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "executedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidencePath": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nullableValidation": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/validation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}
